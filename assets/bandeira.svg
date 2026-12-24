@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 504" role="img" aria-label="Bandeira do Brasil">
+  <rect width="720" height="504" rx="36" fill="#009c3b"/>
+  <polygon points="360,48 666,252 360,456 54,252" fill="#ffdf00"/>
+  <circle cx="360" cy="252" r="126" fill="#002776"/>
+  <path d="M236,232 Q360,185 484,268" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+</svg>

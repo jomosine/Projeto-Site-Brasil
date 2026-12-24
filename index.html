@@ -1,73 +1,324 @@
 <!DOCTYPE html>
-<html lang="py-BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto</title>
-    <link rel="shortcut icon" href="https://img.freepik.com/vetores-premium/mmicrocstock-1-set_654626-270.jpg" type="image/x-icon">
-    <link rel="stylesheet" href="./style.css">
+    <title>Brasil — Pátria Amada</title>
+    <link rel="icon" href="./assets/bandeira.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
 <body>
     <header class="cabecalho">
-        <img class="cabecalho_logo" src="https://vetores.org/wp-content/uploads/bandeira-do-brasil.png" alt="bandeira">
-        <nav>
+        <a href="#home" class="cabecalho_marca">
+            <img class="cabecalho_logo" src="./assets/bandeira.svg" alt="Bandeira do Brasil">
+            <span>Brasil</span>
+        </a>
+
+        <button class="menu_toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navMenu" aria-label="Navegação principal">
             <ul class="cabecalho_lista">
-                <li>
-                    <a href="#home">Home</a>
-                </li>
-                <li>
-                    <a href="#fotos">Fotos</a>
-                </li>
-                <li>
-                    <a href="#sobre">Sobre</a>
-                </li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#numeros">Números</a></li>
+                <li><a href="#fotos">Fotos</a></li>
+                <li><a href="#regioes">Regiões</a></li>
+                <li><a href="#culinaria">Culinária</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#sobre">Sobre</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
+        <!-- Hero -->
         <section id="home" class="hero">
-            <div>
-                <h1>Bem vindo ao BRASIL!!!</h1>
-                <p>Pátria Amada!</p>
-                <a href="#sobre">Conheça mais</a>
+            <div class="hero_conteudo">
+                <span class="hero_badge">América do Sul • Dimensões Continentais</span>
+                <h1>Bem-vindo ao BRASIL!</h1>
+                <p>Pátria Amada — natureza exuberante, cultura vibrante e diversidade única em cada canto do país.</p>
+                <div class="hero_acoes">
+                    <a href="#regioes" class="hero_cta">Explorar Regiões</a>
+                    <a href="#quiz" class="hero_cta_secundario">Fazer Quiz</a>
+                </div>
             </div>
         </section>
-        <section id="fotos" class="fotos">
-            <div>
-                <ul class="imagens">
-                    <li>
-                        <img src="https://www.greenpeace.org/static/planet4-brasil-stateless/2024/05/6b9d1310-jaguar-panthera-onca-1024x681.jpg" alt="onca">
+
+        <!-- Números & Curiosidades -->
+        <section id="numeros" class="numeros reveal">
+            <div class="container">
+                <div class="secao_cabecalho">
+                    <h2>Brasil em Números</h2>
+                    <p>Dimensões e riquezas de um país gigante pela própria natureza.</p>
+                </div>
+                <div class="numeros_grid">
+                    <article class="numero_card">
+                        <span class="numero_valor" data-target="26" data-suffix="+DF">0</span>
+                        <h3>Estados</h3>
+                        <p>26 estados e o Distrito Federal divididos em 5 grandes regiões.</p>
+                    </article>
+                    <article class="numero_card">
+                        <span class="numero_valor" data-target="6">0</span>
+                        <h3>Biomas Únicos</h3>
+                        <p>Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.</p>
+                    </article>
+                    <article class="numero_card">
+                        <span class="numero_valor" data-target="7491" data-suffix=" km">0</span>
+                        <h3>De Litoral</h3>
+                        <p>Uma das maiores costas contínuas do planeta banhada pelo Atlântico.</p>
+                    </article>
+                    <article class="numero_card">
+                        <span class="numero_valor" data-target="8515" data-suffix=" mil km²">0</span>
+                        <h3>De Área Total</h3>
+                        <p>O 5º maior país do mundo e o maior da América do Sul.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria com Filtro e Lightbox -->
+        <section id="fotos" class="fotos reveal">
+            <div class="container">
+                <div class="secao_cabecalho">
+                    <h2>Belezas e Riquezas</h2>
+                    <p>Filtre por categoria ou clique em qualquer foto para ampliar.</p>
+                </div>
+
+                <div class="filtros" role="group" aria-label="Filtrar fotos por categoria">
+                    <button class="filtro_btn ativo" data-filter="todas">Todas</button>
+                    <button class="filtro_btn" data-filter="fauna">Fauna</button>
+                    <button class="filtro_btn" data-filter="natureza">Natureza</button>
+                    <button class="filtro_btn" data-filter="agro">Agro</button>
+                    <button class="filtro_btn" data-filter="cidades">Cidades</button>
+                </div>
+
+                <ul class="imagens" id="galeriaGrid">
+                    <li class="foto_card" data-category="fauna">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="https://www.greenpeace.org/static/planet4-brasil-stateless/2024/05/6b9d1310-jaguar-panthera-onca-1024x681.jpg" alt="Onça-pintada na natureza brasileira">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Fauna</span>
+                                <strong>Onça-pintada</strong>
+                                <span>Maior felino das Américas, símbolo do Pantanal e da Amazônia.</span>
+                            </figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <img src="https://www.renatodiasdossantos.adv.br/wp-content/uploads/2021/11/agronegocio-pesquisa.jpg" alt="agro">
+                    <li class="foto_card" data-category="agro">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="./assets/agronegocio.jpg" alt="Campos produtivos do agronegócio brasileiro">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Agro</span>
+                                <strong>Agronegócio Brasileiro</strong>
+                                <span>Produção moderna que coloca o Brasil entre os maiores exportadores do mundo.</span>
+                            </figcaption>
+                        </figure>
                     </li>
-                    <li>
-                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/92/71/praia-do-futuro.jpg?w=700&h=400&s=1" alt="praia">
+                    <li class="foto_card" data-category="natureza">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/92/71/praia-do-futuro.jpg?w=700&h=400&s=1" alt="Praia do Futuro no Ceará">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Natureza</span>
+                                <strong>Praia do Futuro</strong>
+                                <span>Águas mornas e extensas faixas de areia no litoral do Ceará.</span>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="foto_card" data-category="natureza">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="./assets/cataratas.jpg" alt="Cataratas do Iguaçu no Paraná">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Natureza</span>
+                                <strong>Cataratas do Iguaçu</strong>
+                                <span>Conjunto impressionante de quedas d'água em meio à Mata Atlântica.</span>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="foto_card" data-category="cidades">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="./assets/rio.jpg" alt="Pão de Açúcar e litoral do Rio de Janeiro">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Cidades</span>
+                                <strong>Rio de Janeiro</strong>
+                                <span>Pão de Açúcar, mar azul e morros verdes em um dos cartões-postais mais famosos.</span>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="foto_card" data-category="cidades">
+                        <figure>
+                            <div class="foto_wrapper">
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pelourinho,_Salvador.jpg?width=800" alt="Centro Histórico do Pelourinho em Salvador, Bahia">
+                            </div>
+                            <figcaption>
+                                <span class="foto_tag">Cidades</span>
+                                <strong>Pelourinho, Salvador</strong>
+                                <span>Casarões coloniais coloridos e patrimônio histórico no coração da Bahia.</span>
+                            </figcaption>
+                        </figure>
                     </li>
                 </ul>
-                
             </div>
-            
         </section>
-        <section id="sobre" class="sobre">
-            <div>
-                <h2>
-                    Terra Adorada!
-                </h2>
+
+        <!-- Regiões Interativas -->
+        <section id="regioes" class="regioes reveal">
+            <div class="container">
+                <div class="secao_cabecalho">
+                    <h2>As 5 Regiões do Brasil</h2>
+                    <p>Selecione uma região para explorar seus biomas, clima, cultura e gastronomia.</p>
+                </div>
+
+                <div class="regioes_tabs" role="tablist" aria-label="Regiões do Brasil">
+                    <button class="regiao_tab ativo" role="tab" aria-selected="true" data-region="norte">Norte</button>
+                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="nordeste">Nordeste</button>
+                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="centro-oeste">Centro-Oeste</button>
+                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="sudeste">Sudeste</button>
+                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="sul">Sul</button>
+                </div>
+
+                <div class="regiao_painel" id="regiaoPainel" role="tabpanel">
+                    <!-- Preenchido dinamicamente pelo script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cultura & Culinária -->
+        <section id="culinaria" class="culinaria reveal">
+            <div class="container">
+                <div class="secao_cabecalho">
+                    <h2>Cultura &amp; Culinária</h2>
+                    <p>Sabores e tradições que contam a história da mistura de povos do Brasil.</p>
+                </div>
+                <div class="culinaria_grid">
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🍲</span>
+                            <span class="culinaria_regiao">Sudeste / Nacional</span>
+                        </div>
+                        <h3>Feijoada</h3>
+                        <p>Prato símbolo do país, preparado com feijão preto, carnes e acompanhado de arroz, couve, farofa e laranja.</p>
+                    </article>
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🍤</span>
+                            <span class="culinaria_regiao">Nordeste</span>
+                        </div>
+                        <h3>Acarajé</h3>
+                        <p>Patrimônio cultural da Bahia: bolinho crocante de feijão-fradinho frito no azeite de dendê com vatapá e camarão.</p>
+                    </article>
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🧀</span>
+                            <span class="culinaria_regiao">Minas Gerais</span>
+                        </div>
+                        <h3>Pão de Queijo</h3>
+                        <p>Receita mineira irresistível feita com polvilho e queijo curado, presença garantida no café da manhã.</p>
+                    </article>
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🥩</span>
+                            <span class="culinaria_regiao">Sul</span>
+                        </div>
+                        <h3>Churrasco Gaúcho</h3>
+                        <p>Tradição dos pampas assada no fogo de chão ou brasa, servida com chimarrão e hospitalidade.</p>
+                    </article>
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🥣</span>
+                            <span class="culinaria_regiao">Norte</span>
+                        </div>
+                        <h3>Tacacá</h3>
+                        <p>Caldo amazônico quente e marcante feito com tucupi, goma de tapioca, jambu e camarão seco.</p>
+                    </article>
+                    <article class="culinaria_card">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🎶</span>
+                            <span class="culinaria_regiao">Todo o Brasil</span>
+                        </div>
+                        <h3>Música &amp; Festas</h3>
+                        <p>Do samba e bossa nova ao frevo, forró, sertanejo e carimbó — um país que celebra com ritmo próprio.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Interativo -->
+        <section id="quiz" class="quiz reveal">
+            <div class="container">
+                <div class="secao_cabecalho">
+                    <h2>Quiz: Quanto você conhece o Brasil?</h2>
+                    <p>Teste seus conhecimentos em 5 perguntas rápidas.</p>
+                </div>
+
+                <div class="quiz_box" id="quizBox">
+                    <!-- Preenchido dinamicamente pelo script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="sobre reveal">
+            <div class="sobre_card">
+                <h2>Terra Adorada!</h2>
                 <p>
-                    Nosso amado país, de dimensões continentais, é rico em culturas, costumes, culinária, moda, etc. Dotado de vasta diversidade de ambientes e ecossistemas, também conta com fauna e flora ricas com diversas espécias de plantas e animais silvestres.
+                    Nosso país, de dimensões continentais, reúne uma combinação rara de riquezas naturais e diversidade cultural. De norte a sul, o Brasil encanta pela variedade de seus biomas — que vão das águas da Amazônia e do Pantanal às falésias do litoral nordestino, passando pelo Cerrado, pela Caatinga, pela Mata Atlântica e pelos campos do Pampa.
                 </p>
                 <p>
-                    Aqui voçê encontra da praia à selva. Temos sertão, caatinga, mata atlântica, montanhas e serrado. Os mais diversos tipos de solo e clima. O que favorece tanto para o turismo como para o agronegócio.
+                    Essa pluralidade geográfica reflete diretamente no modo de viver do povo brasileiro. Nossa cultura é marcada pela mistura de tradições que moldaram uma culinária rica, festas populares reconhecidas mundialmente, expressões artísticas singulares e um espírito acolhedor que transforma cada visita em uma experiência memorável.
                 </p>
+                <p>
+                    Ao mesmo tempo, a diversidade de solos e climas fortalece tanto o turismo quanto o agronegócio e a inovação nas grandes cidades. O Brasil é, acima de tudo, uma terra de contrastes harmônicos, energia vibrante e infinitas descobertas.
+                </p>
+                <ul class="sobre_destaques">
+                    <li>🌿 Biomas Únicos</li>
+                    <li>🎭 Cultura &amp; Culinária</li>
+                    <li>🌾 Turismo &amp; Agro</li>
+                </ul>
             </div>
         </section>
     </main>
+
     <footer class="rodape">
-    <p class="escola">Infinity School</p>
-    <p class="site">Site fictício - Brasil</p>
-    <p class="autor">Desenvolvido por: Mota Neto</p>
-  </footer>
+        <div class="rodape_conteudo">
+            <p class="escola">Infinity School</p>
+            <p class="site">Site fictício — Brasil</p>
+            <p class="autor">Desenvolvido por: Mota Neto</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visualização ampliada da foto">
+        <button class="lightbox_fechar" id="lightboxFechar" aria-label="Fechar visualização">&times;</button>
+        <button class="lightbox_nav lightbox_prev" id="lightboxPrev" aria-label="Foto anterior">&#10094;</button>
+        <div class="lightbox_conteudo">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox_legenda">
+                <span class="foto_tag" id="lightboxTag"></span>
+                <h3 id="lightboxTitulo"></h3>
+                <p id="lightboxDesc"></p>
+            </div>
+        </div>
+        <button class="lightbox_nav lightbox_next" id="lightboxNext" aria-label="Próxima foto">&#10095;</button>
+    </div>
+
+    <!-- Botão Voltar ao Topo -->
+    <button class="btn_topo" id="btnTopo" aria-label="Voltar ao topo">&#8593;</button>
 </body>
 </html>
