@@ -3,44 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore o Brasil: números, galeria de fotos, mapa interativo das 5 regiões, culinária típica e quiz sobre a cultura e natureza brasileira.">
+    <meta name="theme-color" content="#009c3b">
+    <meta property="og:title" content="Brasil — Pátria Amada">
+    <meta property="og:description" content="Natureza exuberante, cultura vibrante, mapa interativo das 5 regiões, culinária típica e quiz sobre o Brasil.">
+    <meta property="og:type" content="website">
     <title>Brasil — Pátria Amada</title>
     <link rel="icon" href="./assets/bandeira.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                const salvo = localStorage.getItem('brasil_tema');
+                const prefereEscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (salvo === 'dark' || (!salvo && prefereEscuro)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="stylesheet" href="./reset.css">
     <link rel="stylesheet" href="./style.css">
+    <script src="./topography.js" defer></script>
     <script src="./script.js" defer></script>
 </head>
 <body>
+    <a href="#conteudo-principal" class="skip_link">Pular para o conteúdo principal</a>
+
     <header class="cabecalho">
+        <div class="barra_progresso_leitura" aria-hidden="true">
+            <div class="barra_progresso_fill" id="barraLeitura"></div>
+        </div>
+
         <a href="#home" class="cabecalho_marca">
-            <img class="cabecalho_logo" src="./assets/bandeira.svg" alt="Bandeira do Brasil">
+            <img class="cabecalho_logo" src="./assets/bandeira.svg" alt="" width="50" height="35" aria-hidden="true">
             <span>Brasil</span>
         </a>
 
-        <button class="menu_toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
         <nav id="navMenu" aria-label="Navegação principal">
             <ul class="cabecalho_lista">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#numeros">Números</a></li>
-                <li><a href="#fotos">Fotos</a></li>
-                <li><a href="#regioes">Regiões</a></li>
-                <li><a href="#culinaria">Culinária</a></li>
-                <li><a href="#quiz">Quiz</a></li>
-                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#home" data-section="home">Home</a></li>
+                <li><a href="#numeros" data-section="numeros">Números</a></li>
+                <li><a href="#fotos" data-section="fotos">Fotos</a></li>
+                <li><a href="#regioes" data-section="regioes">Regiões</a></li>
+                <li><a href="#culinaria" data-section="culinaria">Culinária</a></li>
+                <li><a href="#quiz" data-section="quiz">Quiz</a></li>
+                <li><a href="#sobre" data-section="sobre">Sobre</a></li>
             </ul>
         </nav>
+
+        <div class="cabecalho_controles">
+            <button type="button" class="theme_toggle" id="themeToggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema claro/escuro">
+                <span class="theme_icone" aria-hidden="true">🌙</span>
+            </button>
+
+            <button type="button" class="menu_toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
 
-    <main>
+    <main id="conteudo-principal">
         <!-- Hero -->
         <section id="home" class="hero">
+            <div id="heroTopography" class="topography-container hero_topography" aria-hidden="true"></div>
+            <div class="hero_vinheta" aria-hidden="true"></div>
             <div class="hero_conteudo">
                 <span class="hero_badge">América do Sul • Dimensões Continentais</span>
                 <h1>Bem-vindo ao BRASIL!</h1>
@@ -61,22 +92,22 @@
                 </div>
                 <div class="numeros_grid">
                     <article class="numero_card">
-                        <span class="numero_valor" data-target="26" data-suffix="+DF">0</span>
+                        <span class="numero_valor" data-target="26" data-suffix="+DF">26+DF</span>
                         <h3>Estados</h3>
                         <p>26 estados e o Distrito Federal divididos em 5 grandes regiões.</p>
                     </article>
                     <article class="numero_card">
-                        <span class="numero_valor" data-target="6">0</span>
+                        <span class="numero_valor" data-target="6">6</span>
                         <h3>Biomas Únicos</h3>
                         <p>Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.</p>
                     </article>
                     <article class="numero_card">
-                        <span class="numero_valor" data-target="7491" data-suffix=" km">0</span>
+                        <span class="numero_valor" data-target="7491" data-suffix=" km">7.491 km</span>
                         <h3>De Litoral</h3>
                         <p>Uma das maiores costas contínuas do planeta banhada pelo Atlântico.</p>
                     </article>
                     <article class="numero_card">
-                        <span class="numero_valor" data-target="8515" data-suffix=" mil km²">0</span>
+                        <span class="numero_valor" data-target="8515" data-suffix=" mil km²">8.515 mil km²</span>
                         <h3>De Área Total</h3>
                         <p>O 5º maior país do mundo e o maior da América do Sul.</p>
                     </article>
@@ -93,18 +124,20 @@
                 </div>
 
                 <div class="filtros" role="group" aria-label="Filtrar fotos por categoria">
-                    <button class="filtro_btn ativo" data-filter="todas">Todas</button>
-                    <button class="filtro_btn" data-filter="fauna">Fauna</button>
-                    <button class="filtro_btn" data-filter="natureza">Natureza</button>
-                    <button class="filtro_btn" data-filter="agro">Agro</button>
-                    <button class="filtro_btn" data-filter="cidades">Cidades</button>
+                    <button type="button" class="filtro_btn ativo" data-filter="todas" aria-pressed="true">Todas</button>
+                    <button type="button" class="filtro_btn" data-filter="fauna" aria-pressed="false">Fauna</button>
+                    <button type="button" class="filtro_btn" data-filter="natureza" aria-pressed="false">Natureza</button>
+                    <button type="button" class="filtro_btn" data-filter="agro" aria-pressed="false">Agro</button>
+                    <button type="button" class="filtro_btn" data-filter="cidades" aria-pressed="false">Cidades</button>
                 </div>
 
+                <p class="sr_only" id="galeriaStatus" aria-live="polite"></p>
+
                 <ul class="imagens" id="galeriaGrid">
-                    <li class="foto_card" data-category="fauna">
+                    <li class="foto_card" data-category="fauna" tabindex="0" role="button" aria-label="Ampliar foto: Onça-pintada">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="https://www.greenpeace.org/static/planet4-brasil-stateless/2024/05/6b9d1310-jaguar-panthera-onca-1024x681.jpg" alt="Onça-pintada na natureza brasileira">
+                                <img src="https://www.greenpeace.org/static/planet4-brasil-stateless/2024/05/6b9d1310-jaguar-panthera-onca-1024x681.jpg" alt="Onça-pintada na natureza brasileira" loading="lazy" decoding="async" width="1024" height="681">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Fauna</span>
@@ -113,10 +146,10 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li class="foto_card" data-category="agro">
+                    <li class="foto_card" data-category="agro" tabindex="0" role="button" aria-label="Ampliar foto: Agronegócio Brasileiro">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="./assets/agronegocio.jpg" alt="Campos produtivos do agronegócio brasileiro">
+                                <img src="./assets/agronegocio.jpg" alt="Campos produtivos do agronegócio brasileiro" loading="lazy" decoding="async" width="1200" height="800">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Agro</span>
@@ -125,10 +158,10 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li class="foto_card" data-category="natureza">
+                    <li class="foto_card" data-category="natureza" tabindex="0" role="button" aria-label="Ampliar foto: Praia do Futuro">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/92/71/praia-do-futuro.jpg?w=700&h=400&s=1" alt="Praia do Futuro no Ceará">
+                                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/92/71/praia-do-futuro.jpg?w=700&h=400&s=1" alt="Praia do Futuro no Ceará" loading="lazy" decoding="async" width="700" height="400">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Natureza</span>
@@ -137,10 +170,10 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li class="foto_card" data-category="natureza">
+                    <li class="foto_card" data-category="natureza" tabindex="0" role="button" aria-label="Ampliar foto: Cataratas do Iguaçu">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="./assets/cataratas.jpg" alt="Cataratas do Iguaçu no Paraná">
+                                <img src="./assets/cataratas.jpg" alt="Cataratas do Iguaçu no Paraná" loading="lazy" decoding="async" width="1200" height="800">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Natureza</span>
@@ -149,10 +182,10 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li class="foto_card" data-category="cidades">
+                    <li class="foto_card" data-category="cidades" tabindex="0" role="button" aria-label="Ampliar foto: Rio de Janeiro">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="./assets/rio.jpg" alt="Pão de Açúcar e litoral do Rio de Janeiro">
+                                <img src="./assets/rio.jpg" alt="Pão de Açúcar e litoral do Rio de Janeiro" loading="lazy" decoding="async" width="1200" height="800">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Cidades</span>
@@ -161,10 +194,10 @@
                             </figcaption>
                         </figure>
                     </li>
-                    <li class="foto_card" data-category="cidades">
+                    <li class="foto_card" data-category="cidades" tabindex="0" role="button" aria-label="Ampliar foto: Pelourinho, Salvador">
                         <figure>
                             <div class="foto_wrapper">
-                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pelourinho,_Salvador.jpg?width=800" alt="Centro Histórico do Pelourinho em Salvador, Bahia">
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pelourinho,_Salvador.jpg?width=800" alt="Centro Histórico do Pelourinho em Salvador, Bahia" loading="lazy" decoding="async" width="800" height="600">
                             </div>
                             <figcaption>
                                 <span class="foto_tag">Cidades</span>
@@ -177,24 +210,87 @@
             </div>
         </section>
 
-        <!-- Regiões Interativas -->
+        <!-- Regiões Interativas com Mapa SVG -->
         <section id="regioes" class="regioes reveal">
             <div class="container">
                 <div class="secao_cabecalho">
                     <h2>As 5 Regiões do Brasil</h2>
-                    <p>Selecione uma região para explorar seus biomas, clima, cultura e gastronomia.</p>
+                    <p>Clique diretamente no mapa ou selecione uma aba para explorar biomas, clima, cultura e gastronomia.</p>
                 </div>
 
                 <div class="regioes_tabs" role="tablist" aria-label="Regiões do Brasil">
-                    <button class="regiao_tab ativo" role="tab" aria-selected="true" data-region="norte">Norte</button>
-                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="nordeste">Nordeste</button>
-                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="centro-oeste">Centro-Oeste</button>
-                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="sudeste">Sudeste</button>
-                    <button class="regiao_tab" role="tab" aria-selected="false" data-region="sul">Sul</button>
+                    <button type="button" class="regiao_tab ativo" id="tab-norte" role="tab" aria-selected="true" aria-controls="regiaoPainel" data-region="norte">Norte</button>
+                    <button type="button" class="regiao_tab" id="tab-nordeste" role="tab" aria-selected="false" aria-controls="regiaoPainel" tabindex="-1" data-region="nordeste">Nordeste</button>
+                    <button type="button" class="regiao_tab" id="tab-centro-oeste" role="tab" aria-selected="false" aria-controls="regiaoPainel" tabindex="-1" data-region="centro-oeste">Centro-Oeste</button>
+                    <button type="button" class="regiao_tab" id="tab-sudeste" role="tab" aria-selected="false" aria-controls="regiaoPainel" tabindex="-1" data-region="sudeste">Sudeste</button>
+                    <button type="button" class="regiao_tab" id="tab-sul" role="tab" aria-selected="false" aria-controls="regiaoPainel" tabindex="-1" data-region="sul">Sul</button>
                 </div>
 
-                <div class="regiao_painel" id="regiaoPainel" role="tabpanel">
-                    <!-- Preenchido dinamicamente pelo script.js -->
+                <div class="regioes_layout">
+                    <div class="mapa_container">
+                        <svg class="mapa_brasil" viewBox="0 0 490 510" role="img" aria-label="Mapa interativo das 5 regiões do Brasil">
+                            <title>Mapa das 5 Regiões do Brasil</title>
+                            <g class="mapa_regioes">
+                                <path
+                                    class="mapa_regiao ativo"
+                                    data-region="norte"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Selecionar Região Norte"
+                                    aria-pressed="true"
+                                    d="M175,15 L200,32 L236,52 L272,26 L290,56 L296,86 L334,93 L318,125 L310,143 L322,175 L335,208 L332,240 L298,238 L284,199 L235,199 L178,199 L160,242 L132,232 L103,199 L62,212 L21,171 L46,154 L65,131 L78,94 L99,61 L138,52 L155,28 Z"
+                                />
+                                <path
+                                    class="mapa_regiao"
+                                    data-region="nordeste"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Selecionar Região Nordeste"
+                                    aria-pressed="false"
+                                    d="M334,93 L354,110 L386,114 L419,125 L456,143 L461,166 L460,178 L451,198 L435,213 L419,238 L414,268 L406,303 L386,285 L365,274 L335,260 L332,240 L335,208 L322,175 L310,143 L318,125 Z"
+                                />
+                                <path
+                                    class="mapa_regiao"
+                                    data-region="centro-oeste"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Selecionar Região Centro-Oeste"
+                                    aria-pressed="false"
+                                    d="M160,242 L178,199 L235,199 L284,199 L298,238 L332,240 L335,260 L318,282 L302,302 L279,318 L264,337 L255,355 L243,372 L224,358 L203,311 L175,275 Z"
+                                />
+                                <path
+                                    class="mapa_regiao"
+                                    data-region="sudeste"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Selecionar Região Sudeste"
+                                    aria-pressed="false"
+                                    d="M335,260 L365,274 L386,285 L406,303 L399,327 L388,348 L380,359 L366,360 L345,367 L332,372 L312,387 L295,375 L276,365 L255,355 L264,337 L279,318 L302,302 L318,282 Z"
+                                />
+                                <path
+                                    class="mapa_regiao"
+                                    data-region="sul"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Selecionar Região Sul"
+                                    aria-pressed="false"
+                                    d="M255,355 L276,365 L295,375 L312,387 L307,416 L293,437 L276,452 L265,472 L252,491 L228,472 L204,448 L234,415 L238,392 L243,372 Z"
+                                />
+                            </g>
+                            <g class="mapa_labels" aria-hidden="true">
+                                <text x="195" y="138" data-label="norte">Norte</text>
+                                <text x="386" y="196" data-label="nordeste">Nordeste</text>
+                                <text x="248" y="280" data-label="centro-oeste">Centro-Oeste</text>
+                                <text x="342" y="334" data-label="sudeste">Sudeste</text>
+                                <text x="266" y="422" data-label="sul">Sul</text>
+                            </g>
+                        </svg>
+                        <p class="mapa_legenda">Dica: clique em uma região no mapa para ver os detalhes</p>
+                    </div>
+
+                    <div class="regiao_painel" id="regiaoPainel" role="tabpanel" aria-labelledby="tab-norte" tabindex="0">
+                        <!-- Preenchido dinamicamente pelo script.js -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -206,8 +302,27 @@
                     <h2>Cultura &amp; Culinária</h2>
                     <p>Sabores e tradições que contam a história da mistura de povos do Brasil.</p>
                 </div>
-                <div class="culinaria_grid">
-                    <article class="culinaria_card">
+
+                <div class="culinaria_controles">
+                    <div class="filtros culinaria_filtros" role="group" aria-label="Filtrar culinária por região">
+                        <button type="button" class="filtro_btn culinaria_filtro_btn ativo" data-culinaria-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="filtro_btn culinaria_filtro_btn" data-culinaria-filter="norte" aria-pressed="false">Norte</button>
+                        <button type="button" class="filtro_btn culinaria_filtro_btn" data-culinaria-filter="nordeste" aria-pressed="false">Nordeste</button>
+                        <button type="button" class="filtro_btn culinaria_filtro_btn" data-culinaria-filter="centro-oeste" aria-pressed="false">Centro-Oeste</button>
+                        <button type="button" class="filtro_btn culinaria_filtro_btn" data-culinaria-filter="sudeste" aria-pressed="false">Sudeste</button>
+                        <button type="button" class="filtro_btn culinaria_filtro_btn" data-culinaria-filter="sul" aria-pressed="false">Sul</button>
+                    </div>
+
+                    <div class="culinaria_busca_wrap">
+                        <label for="culinariaBusca" class="sr_only">Buscar prato ou tradição</label>
+                        <input type="search" id="culinariaBusca" class="culinaria_busca" placeholder="Buscar prato ou ingrediente..." autocomplete="off">
+                    </div>
+                </div>
+
+                <p class="sr_only" id="culinariaStatus" aria-live="polite"></p>
+
+                <div class="culinaria_grid" id="culinariaGrid">
+                    <article class="culinaria_card" data-region="sudeste">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🍲</span>
                             <span class="culinaria_regiao">Sudeste / Nacional</span>
@@ -215,7 +330,7 @@
                         <h3>Feijoada</h3>
                         <p>Prato símbolo do país, preparado com feijão preto, carnes e acompanhado de arroz, couve, farofa e laranja.</p>
                     </article>
-                    <article class="culinaria_card">
+                    <article class="culinaria_card" data-region="nordeste">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🍤</span>
                             <span class="culinaria_regiao">Nordeste</span>
@@ -223,15 +338,15 @@
                         <h3>Acarajé</h3>
                         <p>Patrimônio cultural da Bahia: bolinho crocante de feijão-fradinho frito no azeite de dendê com vatapá e camarão.</p>
                     </article>
-                    <article class="culinaria_card">
+                    <article class="culinaria_card" data-region="sudeste">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🧀</span>
-                            <span class="culinaria_regiao">Minas Gerais</span>
+                            <span class="culinaria_regiao">Sudeste • Minas Gerais</span>
                         </div>
                         <h3>Pão de Queijo</h3>
                         <p>Receita mineira irresistível feita com polvilho e queijo curado, presença garantida no café da manhã.</p>
                     </article>
-                    <article class="culinaria_card">
+                    <article class="culinaria_card" data-region="sul">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🥩</span>
                             <span class="culinaria_regiao">Sul</span>
@@ -239,7 +354,7 @@
                         <h3>Churrasco Gaúcho</h3>
                         <p>Tradição dos pampas assada no fogo de chão ou brasa, servida com chimarrão e hospitalidade.</p>
                     </article>
-                    <article class="culinaria_card">
+                    <article class="culinaria_card" data-region="norte">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🥣</span>
                             <span class="culinaria_regiao">Norte</span>
@@ -247,7 +362,23 @@
                         <h3>Tacacá</h3>
                         <p>Caldo amazônico quente e marcante feito com tucupi, goma de tapioca, jambu e camarão seco.</p>
                     </article>
-                    <article class="culinaria_card">
+                    <article class="culinaria_card" data-region="centro-oeste">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🍛</span>
+                            <span class="culinaria_regiao">Centro-Oeste</span>
+                        </div>
+                        <h3>Arroz com Pequi</h3>
+                        <p>Clássico do Cerrado goiano e mato-grossense, preparado com o fruto aromático do pequi, frango caipira e temperos frescos.</p>
+                    </article>
+                    <article class="culinaria_card" data-region="nordeste">
+                        <div class="culinaria_topo">
+                            <span class="culinaria_emoji" aria-hidden="true">🥘</span>
+                            <span class="culinaria_regiao">Nordeste</span>
+                        </div>
+                        <h3>Baião de Dois</h3>
+                        <p>Combinação nordestina cheia de sabor feita com arroz, feijão-de-corda, queijo coalho, carne-de-sol e manteiga de garrafa.</p>
+                    </article>
+                    <article class="culinaria_card" data-region="todas">
                         <div class="culinaria_topo">
                             <span class="culinaria_emoji" aria-hidden="true">🎶</span>
                             <span class="culinaria_regiao">Todo o Brasil</span>
@@ -256,6 +387,8 @@
                         <p>Do samba e bossa nova ao frevo, forró, sertanejo e carimbó — um país que celebra com ritmo próprio.</p>
                     </article>
                 </div>
+
+                <p class="culinaria_vazio oculto" id="culinariaVazio">Nenhum prato ou tradição encontrado para essa busca.</p>
             </div>
         </section>
 
@@ -264,7 +397,7 @@
             <div class="container">
                 <div class="secao_cabecalho">
                     <h2>Quiz: Quanto você conhece o Brasil?</h2>
-                    <p>Teste seus conhecimentos em 5 perguntas rápidas.</p>
+                    <p>Teste seus conhecimentos em 10 perguntas e tente bater o seu recorde.</p>
                 </div>
 
                 <div class="quiz_box" id="quizBox">
@@ -304,21 +437,26 @@
     </footer>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visualização ampliada da foto">
-        <button class="lightbox_fechar" id="lightboxFechar" aria-label="Fechar visualização">&times;</button>
-        <button class="lightbox_nav lightbox_prev" id="lightboxPrev" aria-label="Foto anterior">&#10094;</button>
+    <div class="lightbox" id="lightbox" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="lightboxTitulo">
+        <button type="button" class="lightbox_fechar" id="lightboxFechar" aria-label="Fechar visualização">&times;</button>
+        <button type="button" class="lightbox_nav lightbox_prev" id="lightboxPrev" aria-label="Foto anterior">&#10094;</button>
         <div class="lightbox_conteudo">
-            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox_img_wrap">
+                <img id="lightboxImg" src="" alt="">
+            </div>
             <div class="lightbox_legenda">
-                <span class="foto_tag" id="lightboxTag"></span>
+                <div class="lightbox_meta">
+                    <span class="foto_tag" id="lightboxTag"></span>
+                    <span class="lightbox_contador" id="lightboxContador"></span>
+                </div>
                 <h3 id="lightboxTitulo"></h3>
                 <p id="lightboxDesc"></p>
             </div>
         </div>
-        <button class="lightbox_nav lightbox_next" id="lightboxNext" aria-label="Próxima foto">&#10095;</button>
+        <button type="button" class="lightbox_nav lightbox_next" id="lightboxNext" aria-label="Próxima foto">&#10095;</button>
     </div>
 
     <!-- Botão Voltar ao Topo -->
-    <button class="btn_topo" id="btnTopo" aria-label="Voltar ao topo">&#8593;</button>
+    <button type="button" class="btn_topo" id="btnTopo" aria-label="Voltar ao topo">&#8593;</button>
 </body>
 </html>
