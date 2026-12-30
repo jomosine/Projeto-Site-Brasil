@@ -749,6 +749,15 @@ function iniciarQuiz() {
     const box = document.getElementById('quizBox');
     if (!box) return;
 
+    const IMAGENS_STACK = [
+        { src: 'https://www.greenpeace.org/static/planet4-brasil-stateless/2024/05/6b9d1310-jaguar-panthera-onca-1024x681.jpg', alt: 'Onça-pintada' },
+        { src: './assets/agronegocio.jpg', alt: 'Agronegócio Brasileiro' },
+        { src: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/92/71/praia-do-futuro.jpg?w=700&h=400&s=1', alt: 'Praia do Futuro' },
+        { src: './assets/cataratas.jpg', alt: 'Cataratas do Iguaçu' },
+        { src: './assets/rio.jpg', alt: 'Rio de Janeiro' },
+        { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pelourinho,_Salvador.jpg?width=800', alt: 'Pelourinho, Salvador' }
+    ];
+
     let indice = 0;
     let pontuacao = 0;
     let respondida = false;
@@ -769,9 +778,27 @@ function iniciarQuiz() {
         } catch (_) {}
     };
 
-    const renderizarPergunta = () => {
+    const renderizarCircleStack = (idx) => {
+        const items = [0, 1, 2].map((offset) => {
+            const img = IMAGENS_STACK[(idx + offset) % IMAGENS_STACK.length];
+            return `
+                <div class="circle_stack_item pos-${offset}">
+                    <img src="${img.src}" alt="${img.alt}">
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <div class="circle_stack" aria-hidden="true">
+                ${items}
+                <span class="circle_stack_badge">${idx + 1}/${PERGUNTAS_QUIZ.length}</span>
+            </div>
+        `;
+    };
+
+    const renderizarPergunta = (animarEntrada = false) => {
         if (indice >= PERGUNTAS_QUIZ.length) {
-            renderizarResultado();
+            renderizarResultado(animarEntrada);
             return;
         }
 
@@ -781,31 +808,66 @@ function iniciarQuiz() {
         const porcentagemInicial = (indice / PERGUNTAS_QUIZ.length) * 100;
 
         box.innerHTML = `
-            <div class="quiz_progresso">
-                <span>Pergunta ${indice + 1} de ${PERGUNTAS_QUIZ.length}</span>
-                <div class="quiz_badges">
-                    <span id="quizPontos">Pontos: ${pontuacao}</span>
-                    <span class="quiz_recorde_badge">Recorde: ${recorde}/${PERGUNTAS_QUIZ.length}</span>
+            <div class="quiz_topo_stack">
+                <div class="quiz_topo_info">
+                    <div class="quiz_progresso">
+                        <span>Pergunta ${indice + 1} de ${PERGUNTAS_QUIZ.length}</span>
+                        <div class="quiz_badges">
+                            <span id="quizPontos">Pontos: ${pontuacao}</span>
+                            <span class="quiz_recorde_badge">Recorde: ${recorde}/${PERGUNTAS_QUIZ.length}</span>
+                        </div>
+                    </div>
+                    <div class="quiz_barra" aria-hidden="true">
+                        <div class="quiz_barra_fill" id="quizBarraFill" style="width: ${porcentagemInicial}%"></div>
+                    </div>
                 </div>
+                ${renderizarCircleStack(indice)}
             </div>
-            <div class="quiz_barra" aria-hidden="true">
-                <div class="quiz_barra_fill" id="quizBarraFill" style="width: ${porcentagemInicial}%"></div>
+            <div class="quiz_stage ${animarEntrada ? 'entrando' : ''}" id="quizStage">
+                <h3 class="quiz_pergunta">${atual.pergunta}</h3>
+                <div class="quiz_opcoes">
+                    ${atual.opcoes
+                        .map(
+                            (opcao, i) =>
+                                `<button type="button" class="quiz_opcao" data-index="${i}">${opcao}</button>`
+                        )
+                        .join('')}
+                </div>
+                <div id="quizFeedbackArea" aria-live="polite"></div>
             </div>
-            <h3 class="quiz_pergunta">${atual.pergunta}</h3>
-            <div class="quiz_opcoes">
-                ${atual.opcoes
-                    .map(
-                        (opcao, i) =>
-                            `<button type="button" class="quiz_opcao" data-index="${i}">${opcao}</button>`
-                    )
-                    .join('')}
-            </div>
-            <div id="quizFeedbackArea" aria-live="polite"></div>
         `;
 
         box.querySelectorAll('.quiz_opcao').forEach((btn) => {
             btn.addEventListener('click', () => selecionarResposta(Number(btn.dataset.index)));
         });
+    };
+
+    const avancarComCircleStack = () => {
+        const stage = document.getElementById('quizStage');
+        const stackItems = box.querySelectorAll('.circle_stack_item');
+        const reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!stage || reduzMovimento) {
+            indice++;
+            renderizarPergunta(false);
+            return;
+        }
+
+        // Cicla os círculos da pilha inclinada e anima a saída da pergunta
+        if (stackItems.length >= 3) {
+            stackItems[0].classList.remove('pos-0');
+            stackItems[0].classList.add('pos-saindo');
+            stackItems[1].classList.remove('pos-1');
+            stackItems[1].classList.add('pos-0');
+            stackItems[2].classList.remove('pos-2');
+            stackItems[2].classList.add('pos-1');
+        }
+        stage.classList.add('saindo');
+
+        window.setTimeout(() => {
+            indice++;
+            renderizarPergunta(true);
+        }, 330);
     };
 
     const selecionarResposta = (escolha) => {
@@ -852,14 +914,11 @@ function iniciarQuiz() {
         `;
 
         const btnProximo = document.getElementById('quizProximo');
-        btnProximo?.addEventListener('click', () => {
-            indice++;
-            renderizarPergunta();
-        });
+        btnProximo?.addEventListener('click', avancarComCircleStack);
         btnProximo?.focus();
     };
 
-    const renderizarResultado = () => {
+    const renderizarResultado = (animarEntrada = false) => {
         const recordeAnterior = lerRecorde();
         const bateuRecorde = pontuacao > recordeAnterior;
         const recordeAtual = bateuRecorde ? pontuacao : recordeAnterior;
@@ -885,7 +944,7 @@ function iniciarQuiz() {
             .join('');
 
         box.innerHTML = `
-            <div class="quiz_resultado">
+            <div class="quiz_resultado ${animarEntrada ? 'entrando quiz_stage' : ''}">
                 ${bateuRecorde ? '<span class="quiz_novo_recorde">🏆 Novo recorde pessoal!</span>' : ''}
                 <h3>Você acertou ${pontuacao} de ${PERGUNTAS_QUIZ.length}!</h3>
                 <p>${mensagem} (Melhor marca: ${recordeAtual}/${PERGUNTAS_QUIZ.length})</p>
