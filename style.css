@@ -501,8 +501,100 @@ h1, h2, h3, .cabecalho_marca span {
 
 /* Fotos & Filtros */
 .fotos {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     background-color: var(--fundo-claro);
     padding: 85px 24px;
+}
+
+.fotos > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.aurora_blur {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aurora_blob {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(72px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.aurora_blob_1 {
+    width: 48vw;
+    max-width: 600px;
+    height: 48vw;
+    max-height: 600px;
+    top: -100px;
+    left: -80px;
+    background: linear-gradient(135deg, #00b140 0%, #10b981 100%);
+    animation: auroraFloat1 14s ease-in-out infinite alternate;
+}
+
+.aurora_blob_2 {
+    width: 44vw;
+    max-width: 540px;
+    height: 44vw;
+    max-height: 540px;
+    top: 18%;
+    right: -100px;
+    background: linear-gradient(135deg, #ffdf00 0%, #f59e0b 100%);
+    opacity: 0.5;
+    animation: auroraFloat2 18s ease-in-out infinite alternate;
+}
+
+.aurora_blob_3 {
+    width: 50vw;
+    max-width: 640px;
+    height: 50vw;
+    max-height: 640px;
+    bottom: -140px;
+    left: 22%;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+    opacity: 0.42;
+    animation: auroraFloat3 16s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .aurora_blob {
+    opacity: 0.38;
+}
+
+[data-theme="dark"] .aurora_blob_2 {
+    opacity: 0.3;
+}
+
+[data-theme="dark"] .aurora_blob_3 {
+    opacity: 0.42;
+}
+
+@keyframes auroraFloat1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(70px, 50px) scale(1.12); }
+}
+
+@keyframes auroraFloat2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-80px, 40px) scale(1.15); }
+}
+
+@keyframes auroraFloat3 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, -60px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aurora_blob {
+        animation: none;
+    }
 }
 
 .filtros {
